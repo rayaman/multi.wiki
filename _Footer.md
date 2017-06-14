@@ -1,1 +1,0 @@
-<- [Prev](https://github.com/rayaman/multi/wiki/Home) -Getting Started-  [Next](https://github.com/rayaman/multi/wiki/Objects) ->
