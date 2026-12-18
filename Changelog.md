@@ -2,69 +2,6 @@
 
 All notable changes to [multi](Home). Newest first. For how the API is used today, see the [documentation pages](Home#wiki-map).
 
-Table of contents
----
-[Update 16.3.0 - Proper Priorities](#update-1630---proper-priorities)</br>
-[Update 16.2.0 - TimeStamps and UUIDs](#update-1620---timestamps-and-uuids-and-bugfixes)</br>
-[Update 16.1.0 - The Flow State](#update-1610---the-flow-state)</br>
-[Update 16.0.1 - Bug fix](#update-1601---bug-fix)</br>
-[Update 16.0.0 - Connecting the dots](#update-1600---getting-the-priorities-straight)</br>
-[Update 15.3.1 - Bug fix](#update-1531---bug-fix)</br>
-[Update 15.3.0 - A world of connections](#update-1530---a-world-of-connections)</br>
-[Update 15.2.1 - Bug fix](#update-1521---bug-fix)</br>
-[Update 15.2.0 - Upgrade Complete](#update-1520---upgrade-complete)</br>
-[Update 15.1.0 - Hold the thread!](#update-1510---hold-the-thread)</br>
-[Update 15.0.0 - The art of faking it](#update-1500---the-art-of-faking-it)</br>
-[Update 14.2.0 - Bloatware Removed](#update-1420---bloatware-removed)</br>
-[Update 14.1.0 - A whole new world of possibilities](#update-1410---a-whole-new-world-of-possibilities)</br>
-[Update 14.0.0 - Consistency, Additions and Stability](#update-1400---consistency-additions-and-stability)</br>
-[Update 13.1.0 - Bug fixes and features added](#update-1310---bug-fixes-and-features-added)</br>
-[Update 13.0.0 - Added some documentation, and some new features too check it out!](#update-1300---added-some-documentation-and-some-new-features-too-check-it-out)</br>
-[Update 12.2.2 - Time for some more bug fixes!](#update-1222---time-for-some-more-bug-fixes)</br>
-[Update 12.2.1 - Time for some bug fixes!](#update-1221---time-for-some-bug-fixes)</br>
-[Update 12.2.0 - The chains of binding](#update-1220---the-chains-of-binding)</br>
-[Update 12.1.0 - Threads just can't hold on anymore](#update-1210---threads-just-cant-hold-on-anymore)</br>
-[Update: 12.0.0 - Big update (Lots of additions some changes)](#update-1200---big-update-lots-of-additions-some-changes)</br>
-[Update: 1.11.1 - Small Clarification on Love](#update-1111---small-clarification-on-love)</br>
-[Update: 1.11.0](#update-1110)</br>
-[Update: 1.10.0](#update-1100)</br>
-[Update: 1.9.2](#update-192)</br>
-[Update: 1.9.1 - Threads can now argue](#update-191---threads-can-now-argue)</br>
-[Update: 1.9.0](#update-190)</br>
-[Update: 1.8.7](#update-187)</br>
-[Update: 1.8.6](#update-186)</br>
-[Update: 1.8.5](#update-185)</br>
-[Update: 1.8.4](#update-184)</br>
-[Update: 1.8.3 - Mainloop recieves some needed overhauling](#update-183---mainloop-recieves-some-needed-overhauling)</br>
-[Update: 1.8.2](#update-182)</br>
-[Update: 1.8.1](#update-181)</br>
-[Update: 1.7.6](#update-176)</br>
-[Update: 1.7.5](#update-175)</br>
-[Update: 1.7.4](#update-174)</br>
-[Update: 1.7.3](#update-173)</br>
-[Update: 1.7.2](#update-172)</br>
-[Update: 1.7.1 - Bug Fixes Only](#update-171---bug-fixes-only)</br>
-[Update: 1.7.0 - Threading the systems](#update-170---threading-the-systems)</br>
-[Update: 1.6.0](#update-160)</br>
-[Update: 1.5.0](#update-150)</br>
-[Update: 1.4.1 (4/10/2017) - First Public release of the library](#update-141-4102017---first-public-release-of-the-library)</br>
-[Update: 1.4.0 (3/20/2017)](#update-140-3202017)</br>
-[Update: 1.3.0 (1/29/2017)](#update-130-1292017)</br>
-[Update: 1.2.0 (12.31.2016)](#update-120-12312016)</br>
-[Update: 1.1.0](#update-110)</br>
-[Update: 1.0.0](#update-100)</br>
-[Update: 0.6.3](#update-063)</br>
-[Update: 0.6.2](#update-062)</br>
-[Update: 0.6.1-6](#update-061-6)</br>
-[Update: 0.5.1-6](#update-051-6)</br>
-[Update: 0.4.1](#update-041)</br>
-[Update: 0.3.0 - The update that started it all](#update-030---the-update-that-started-it-all)</br>
-[Update: EventManager 2.0.0](#update-eventmanager-200)</br>
-[Update: EventManager 1.2.0](#update-eventmanager-120)</br>
-[Update: EventManager 1.1.0](#update-eventmanager-110)</br>
-[Update: EventManager 1.0.0 - Error checking](#update-eventmanager-100---error-checking)</br>
-[Version: EventManager 0.0.1 - In The Beginning things were very different](#version-eventmanager-001---in-the-beginning-things-were-very-different)
-
 # Update 16.3.0 - Proper Priorities
 
 Added
@@ -455,7 +392,7 @@ Added
 	Unique:
 	- STP:newSharedTable(name)
 	
-	</br>
+	<br>
 
 	**STP** functions (The ones above) cannot be called within coroutine based thread when using lanes. This causes thread.hold to break. Objects(proxies) returned by these functions are ok to use in coroutine based threads!
 	```lua
@@ -1187,10 +1124,10 @@ Changed:
 - Moved `multi:newThread(...)` into the thread interface (`thread:newThread(...)`), code using `multi:newThread(...)` will still work. Also using `process:newThread(...)` binds the thread to the process, meaning if the process the thread is bound to is paused so is the thread.
 	
 - multi:mainloop(~~settings~~)/multi:uManager(~~settings~~) no longer takes a settings argument, that has been moved to multi:init(settings)
-	| Setting | Description |
-	---|---
-	print | When set to true parts of the library will print out updates otherwise no internal printing will be done
-	priority | When set to true, the library will prioritize different objects based on their priority
+| Setting | Description |
+---|---
+print | When set to true parts of the library will print out updates otherwise no internal printing will be done
+priority | When set to true, the library will prioritize different objects based on their priority
 - `multi:newProcessor(name,nothread)` The new argument allows you to tell the system you won't be using the Start() and Stop() functions, rather you will handle the process yourself. Using the proc.run() function. This function needs to be called to pump the events.
 	- Processors now also use lManager instead of uManager.
 - `multi.hold(n,opt)` now supports an option table like thread.hold does.
@@ -1542,11 +1479,11 @@ Changed:
 - `f = thread:newFunction(func,holdme)`
 	- Nothing changed that will affect how the object functions by default. The returned function is now a table that is callable and 3 new methods have been added:
 
-	Method | Description
-	---|---
-	Pause() | Pauses the function, Will cause the function to return `nil, Function is paused`
-	Resume() | Resumes the function
-	holdMe(set) | Sets the holdme argument that existed at function creation
+Method | Description
+---|---
+Pause() | Pauses the function, Will cause the function to return `nil, Function is paused`
+Resume() | Resumes the function
+holdMe(set) | Sets the holdme argument that existed at function creation
 	
 	```lua
 	local multi, thread = require("multi"):init()
@@ -1609,12 +1546,12 @@ Changed:
 
 - thread.hold(n,opt) [Ref. Issue](https://github.com/rayaman/multi/issues/24)
 	- Added option table to thread.hold
-		| Option | Description |
-		---|---
-		| interval | Time between each poll |
-		| cycles | Number of cycles before timing out |
-		| sleep | Number of seconds before timing out |
-		| skip | Number of cycles before testing again, does not cause a timeout! |
+| Option | Description |
+---|---
+| interval | Time between each poll |
+| cycles | Number of cycles before timing out |
+| sleep | Number of seconds before timing out |
+| skip | Number of cycles before testing again, does not cause a timeout! |
 
 		**Note:** cycles and sleep options cannot both be used at the same time. Interval and skip cannot be used at the same time either. Cycles take priority over sleep if both are present! HoldFor and HoldWithin can be emulated using the new features. Old functions will remain for backward compatibility.
 		
@@ -2154,7 +2091,7 @@ local multi, thread = require("multi").init() -- The require multi function stil
 ```
 - love/lanesManager system threading integration has been reworked. Faster and cleaner code! Consistant code as well
 
-Note: Using init allows you to get access to the thread handle. This was done because thread was modifying the global space as well as multi. I wanted to not modify the global space anymore.
+Note: Using init allows you to get access to the thread handle. This was done because thread was modifying the global space as well as multi. I wanted to not modify the global space anymore.<br>
 internally most of your code can stay the same, you only need to change how the library is required. I do toy a bit with the global space, buy I use a variable name that is invalid as a variable name. The variable name is  $multi. This is used internally to keep some records and maintain a clean space
 
 Also when using intergrations things now look more consistant.
@@ -2761,7 +2698,7 @@ multi:newThread("MainLoop",love.run()) -- allows you to use the thread.*
 multi:mainloop()
 ```
 
-The priority management system should be quite useful with this change. 
+The priority management system should be quite useful with this change.<br>
 NOTE: **multiobj:hold() will be removed in the next version!** This is something I feel should be changed, since threads(coroutines) do the job great, and way better than my holding method that I throw together 5 years ago. I doubt this is being used by many anyway. Version 1.11.2 or version 2.0.0 will have this change. The next update may be either, bug fixes if any or network parallelism.
 
 TODO: Add auto priority adjustments when working with priority and stuff... If the system is under heavy load it will dial some things deemed as less important down and raise the core processes.
@@ -2878,7 +2815,7 @@ Added:
 ---
 - (THREAD).kill() kills a thread. Note: THREAD is based on what you name it
 - newTimeStamper() Part of the persistent systems... Useful for when you are running this library for a long amount of time... like months and years! Though daily, hourly, minute events do also exist.
-Allows one to hook to timed events such as whenever the clock strikes midnight or when the day turns to Monday. The event is only done once though. so as soon as Monday is set it would trigger then not trigger again until next Monday
+Allows one to hook to timed events such as whenever the clock strikes midnight or when the day turns to Monday. The event is only done once though. so as soon as Monday is set it would trigger then not trigger again until next Monday<br>
 works for seconds, minutes, days, months, year.
 ```lua
 stamper = multi:newTimeStamper()
@@ -2934,8 +2871,8 @@ end)
 bin.new(talarm:ToString()):tofile("test.dat")
 -- multi:newFromString(bin.load("test.dat"))
 ```
-A more seamless way to use this will be made in the form of state saving.
-This is still a WIP
+A more seamless way to use this will be made in the form of state saving.<br>
+This is still a WIP<br>
 processes, timers, timemasters, watchers, and queuers have not been worked on yet
 
 # Update: 1.8.7
@@ -3031,7 +2968,7 @@ Added:
 
 Using multi:newSystemThreadedJobQueue()
 ---
-First you need to create the object
+First you need to create the object<br>
 This works the same way as love2d as it does with lanes... It is getting harder to make both work the same way with speed in mind... Anyway...
 ```lua
 -- Creating the object using lanes manager to show case this. Examples has the file for love2d
@@ -3092,17 +3029,17 @@ Added:
 - multi._VERSION was multi.Version, felt it would be more consistent this way... I left the old way of getting the version just in case someone has used that way. It will eventually be gone. Also multi:getVersion() will do the job just as well and keep your code nice and update related bug free!
 - Also everything that is included in the: multi/integration/shared/shared.lua (Which is loaded automatically) works in both lanes and love2d environments!
 
-The threaded table is setup just like the threaded queue.</br>
-It provids GLOBAL like features without having to write to GLOBAL!</br>
-This is useful for module creators who want to keep their data private, but also use GLOBAL like coding.</br>
-It has a few features that makes it a bit better than plain ol GLOBAL (For now...)
+The threaded table is setup just like the threaded queue.<br>
+It provids GLOBAL like features without having to write to GLOBAL!<br>
+This is useful for module creators who want to keep their data private, but also use GLOBAL like coding.<br>
+It has a few features that makes it a bit better than plain ol GLOBAL (For now...)<br>
 (ThreadedTable - TT for short) This was modified by a recent version that removed the need for a sync command
 - TT:waitFor(name)
 - TT:sync()
 - TT["var"]=value
 - print(TT["var"])
 
-we also have the "sync" method, this one was made for love2d because we do a syncing trick to get data in a table format. The lanes side has a sync method as well so no worries. Using indexing calls sync once and may grab your variable. This allows you to have the lanes indexing 'like' syntax when doing regular indexing in love2d side of the module. As of right now both sides work flawlessly! And this effect is now the GLOBAL as well</br>
+we also have the "sync" method, this one was made for love2d because we do a syncing trick to get data in a table format. The lanes side has a sync method as well so no worries. Using indexing calls sync once and may grab your variable. This allows you to have the lanes indexing 'like' syntax when doing regular indexing in love2d side of the module. As of right now both sides work flawlessly! And this effect is now the GLOBAL as well<br>
 
 On GLOBALS sync is a internal method for keeping the GLOBAL table in order. You can still use sThread.waitFor(name) to wait for variables that may or may not yet exist!
 
@@ -3150,13 +3087,13 @@ t:centerY()
 ```
 
 # Update: 1.8.1
-No real change!</br>
-Changed the structure of the library. Combined the coroutine based threads into the core!</br>
-Only compat and integrations are not part of the core and never will be by nature.</br>
-This should make the library more convent to use.</br>
-I left multi/all.lua file so if anyone had libraries/projects that used that it will still work!</br>
-Updated from 1.7.6 to 1.8.0</br> (How much thread could a thread htread if a thread could thread thread?)
-Added:</br>
+No real change!<br>
+Changed the structure of the library. Combined the coroutine based threads into the core!<br>
+Only compat and integrations are not part of the core and never will be by nature.<br>
+This should make the library more convent to use.<br>
+I left multi/all.lua file so if anyone had libraries/projects that used that it will still work!<br>
+Updated from 1.7.6 to 1.8.0<br> (How much thread could a thread htread if a thread could thread thread?)
+Added:<br>
 - multi:newSystemThreadedQueue()
 - multi:systemThreadedBenchmark()
 - More example files
@@ -3176,7 +3113,7 @@ multi:mainloop()
 
 Using multi:newSystemThreadedQueue()
 ---
-Quick Note: queues shared across multiple objects will be pulling from the same "queue" keep this in mind when coding! ~~Also the queue respects direction a push on the thread side cannot be popped on the thread side... Same goes for the mainthread!</br>~~ Turns out I was wrong about this...
+Quick Note: queues shared across multiple objects will be pulling from the same "queue" keep this in mind when coding! ~~Also the queue respects direction a push on the thread side cannot be popped on the thread side... Same goes for the mainthread!<br>~~ Turns out I was wrong about this...
 ```lua
 -- in love2d, this file will be in the same example folder as before, but is named main2.lua
 require("core.Library")
@@ -3256,21 +3193,21 @@ Added:
 
 Improved:
 ---
-- Some example files to reflect changes to the core. Changes allow for less typing</br>
-loveManager to require the compat if used so you don't need 2 require line to retrieve the library</br>
+- Some example files to reflect changes to the core. Changes allow for less typing<br>
+loveManager to require the compat if used so you don't need 2 require line to retrieve the library<br>
 
 # Update: 1.7.5
-Fixed some typos in the readme... (I am sure there are more there are always more)</br>
-Added more features for module support</br>
-TODO:</br>
-Work on performance of the library... I see 3 places where I can make this thing run quicker</br>
+Fixed some typos in the readme... (I am sure there are more there are always more)<br>
+Added more features for module support<br>
+TODO:<br>
+Work on performance of the library... I see 3 places where I can make this thing run quicker<br>
 
-I'll show case some old versions of the multitasking library eventually so you can see its changes in days past!</br>
+I'll show case some old versions of the multitasking library eventually so you can see its changes in days past!<br>
 
 # Update: 1.7.4
-Added: the example folder which will be populated with more examples in the near future!</br>
-The loveManager integration that mimics the lanesManager integration almost exactly to keep coding in both environments as close to possible. This is done mostly for library creation support!</br>
-An example of the loveManager in action using almost the same code as the lanesintergreationtest2.lua</br>
+Added: the example folder which will be populated with more examples in the near future!<br>
+The loveManager integration that mimics the lanesManager integration almost exactly to keep coding in both environments as close to possible. This is done mostly for library creation support!<br>
+An example of the loveManager in action using almost the same code as the lanesintergreationtest2.lua<br>
 NOTE: This code has only been tested to work on love2d version 1.10.2 though it should work version 0.9.0
 ```lua
 require("core.Library") -- Didn't add this to a repo yet! Will do eventually... Allows for injections and other cool things
@@ -3346,7 +3283,7 @@ t:centerY()
 ```
 
 # Update: 1.7.3
-Changed how requiring the library works!
+Changed how requiring the library works!<br>
 `require("multi.all")` Will still work as expected; however, with the exception of threading, compat, and integrations everything else has been moved into the core of the library.
 ```lua
 -- This means that these are no longer required and will cause an error if done so
@@ -3369,20 +3306,20 @@ Moved updaters, loops, and alarms into the init.lua file. I consider them core f
 ---
 # Update: 1.7.0 - Threading the systems
 Modified: multi.integration.lanesManager.lua
-It is now in a stable and simple state works with the latest lanes version! Tested with version 3.11 I cannot promise that everything will work with earlier versions. Future versions are good though.</br>
-Example Usage:</br>
-sThread is a handle to a global interface for system threads to interact with themselves</br>
-thread is the interface for multithreads as seen in the threading section</br>
+It is now in a stable and simple state works with the latest lanes version! Tested with version 3.11 I cannot promise that everything will work with earlier versions. Future versions are good though.<br>
+Example Usage:<br>
+sThread is a handle to a global interface for system threads to interact with themselves<br>
+thread is the interface for multithreads as seen in the threading section<br>
 
 GLOBAL a table that can be used throughout each and every thread
 
-sThreads have a few methods</br>
-sThread.set(name,val) — you can use the GLOBAL table instead modifies the same table anyway</br>
-sThread.get(name) — you can use the GLOBAL table instead modifies the same table anyway</br>
-sThread.waitFor(name) — waits until a value exists, if it does it returns it</br>
-sThread.getCores() — returns the number of cores on your cpu</br>
-sThread.sleep(n) — sleeps for a bit stopping the entire thread from running</br>
-sThread.hold(n) — sleeps until a condition is met</br>
+sThreads have a few methods<br>
+sThread.set(name,val) — you can use the GLOBAL table instead modifies the same table anyway<br>
+sThread.get(name) — you can use the GLOBAL table instead modifies the same table anyway<br>
+sThread.waitFor(name) — waits until a value exists, if it does it returns it<br>
+sThread.getCores() — returns the number of cores on your cpu<br>
+sThread.sleep(n) — sleeps for a bit stopping the entire thread from running<br>
+sThread.hold(n) — sleeps until a condition is met<br>
 ```lua
 local GLOBAL,sThread=require("multi.integration.lanesManager").init()
 require("multi.all")
